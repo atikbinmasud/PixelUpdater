@@ -1035,11 +1035,13 @@ class UpdaterThread(
     private fun startInstallation(otaUrl: URL, cd: Map<String, PropertyFile>) {
         val pfPayload = cd[OtaPaths.PAYLOAD_NAME]!!
         val pfPayloadProperties = cd[OtaPaths.PAYLOAD_PROPERTIES_NAME]!!
-        val pfCareMap = cd[OtaPaths.CARE_MAP_NAME]!!
+        val pfCareMap = cd[OtaPaths.CARE_MAP_NAME]
 
-        Log.i(TAG, "Downloading dm-verity care map file")
+        if (pfCareMap != null) {
+            Log.i(TAG, "Downloading dm-verity care map file")
 
-        downloadCareMap(otaUrl, pfCareMap)
+            downloadCareMap(otaUrl, pfCareMap)
+        }
 
         Log.i(TAG, "Downloading payload properties file")
 
